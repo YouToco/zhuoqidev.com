@@ -49,6 +49,9 @@ const ogImage = Astro.props.ogImage ?? new URL("/og-default.png", Astro.site).hr
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
+      // Scripts run: controls that only work with them hold their place from the first paint
+      // (global.css, html.js), so the script that shows them moves nothing.
+      document.documentElement.classList.add("js");
       // Apply a stored day/night choice before first paint; without one the CSS follows the system.
       try {
         const theme = JSON.parse(localStorage.getItem("zq-theme"));

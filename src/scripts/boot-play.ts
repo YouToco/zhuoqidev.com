@@ -69,7 +69,8 @@ export function play(boot: HTMLElement) {
     dent = $(".boot-dent"),
     line = $(".boot-line"),
     hint = $(".boot-skip"),
-    ripple = $(".boot-ripple");
+    ripple = boot.querySelector<SVGSVGElement>(".boot-ripple")!,
+    ring = ripple.querySelector("circle")!;
   const svg = boot.querySelector<SVGSVGElement>(".boot-hanzi")!;
   const logo = document.querySelector<HTMLElement>(".topbar .brand .seal");
 
@@ -263,18 +264,7 @@ export function play(boot: HTMLElement) {
   const R = Math.hypot(Math.max(tx, innerWidth - tx), Math.max(ty, innerHeight - ty)) + 120;
   const opening = { delay: open, duration: spread, easing: "cubic-bezier(.55,0,.3,1)" };
   A(boot, { "--hole": ["-70px", `${String(R)}px`] }, opening);
-  A(
-    ripple,
-    [
-      { opacity: 0.85, width: "0px", height: "0px", margin: "0px" },
-      {
-        opacity: 0,
-        width: `${String(2 * R + 70)}px`,
-        height: `${String(2 * R + 70)}px`,
-        margin: `${String(-R - 35)}px`,
-      },
-    ],
-    opening,
-  );
+  A(ripple, { opacity: [0.85, 0] }, opening);
+  A(ring, { transform: ["scale(0)", `scale(${String(R + 35)})`] }, opening);
   at(open + spread + 20, finish);
 }
