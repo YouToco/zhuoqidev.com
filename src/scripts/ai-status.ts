@@ -734,7 +734,9 @@ function init(root: HTMLElement) {
       }
       q("[data-live]").textContent = f("reprinted", { n: ed, t: hm(printed) });
       saveBox.hidden = false;
+      root.classList.remove("failed");
     } catch {
+      root.classList.add("failed");
       setTop(true);
       for (const r of rows) if (!r.link && !r.status) r.ad.querySelector("[data-meta]")!.textContent = N.metaUnknown!;
     } finally {

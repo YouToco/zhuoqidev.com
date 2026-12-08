@@ -122,7 +122,9 @@ const jsonLd = {
       </div>
     </div>
     <div class="boot-grain"></div>
-    <div class="boot-ripple"></div>
+    <svg class="boot-ripple" aria-hidden="true">
+      <circle r="1"></circle>
+    </svg>
     <p class="boot-skip">{L.bootSkip}</p>
   </div>
   <div class="home">
@@ -159,7 +161,9 @@ const jsonLd = {
     <main class="board-wrap dotgrid" id="main">
       <div class="board-tools">
         <span class="hint">{L.boardHint}</span>
-        <time class="clock" data-clock hidden></time>
+        <time class="clock" data-clock hidden>
+          00:00
+        </time>
         <button class="chip-btn" id="reset-board" type="button">
           {L.boardReset}
         </button>
