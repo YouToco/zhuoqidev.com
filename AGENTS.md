@@ -306,8 +306,9 @@ one carrying four unexplained terms.
   exception there says why). `pnpm run format` applies Prettier to code and config
   (`.prettierignore` says what it leaves alone and why); CI fails on unformatted code.
   Run build, verify, check, lint and `pnpm run format:check` before pushing.
-- Dependencies: pnpm, at the version in `package.json` `"packageManager"` (Corepack or
-  `pnpm/action-setup` picks it up); install with `pnpm install --frozen-lockfile`, add
+- Dependencies: pnpm, at the version in `package.json` `"packageManager"` (`pnpm/action-setup`
+  picks it up in CI; Node 25+ no longer bundles Corepack, so locally install pnpm itself,
+  e.g. `npx pnpm@<version>`); install with `pnpm install --frozen-lockfile`, add
   with `pnpm add --save-exact`. `pnpm-workspace.yaml` sets the supply-chain policy: only
   versions public for a day, no release whose publishing evidence is weaker than its
   predecessors', and no dependency install scripts unless listed in `allowBuilds`. When
